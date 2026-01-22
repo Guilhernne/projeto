@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text-color: white; /* Nome qualquer para receber um valor */
+  --bg-url: url(./assets/bg-mobile.jpg);
+  --stroke-color: rgba(255, 255, 255, 0.5);
+  --surface-color: rgba(255, 255, 255, 0.1);
+  --surface-color-hover: rgba(255, 255, 255, 0.1);
+  --highlight-color: rgba(255, 255, 255, 0.2);
+  --switch-bg-url: url(./assets/moon-stars.svg);
+}
+
+.light {
+  --text-color: black;
+  --bg-url: url(./assets/bg-mobile-light.jpg);
+  --stroke-color: rgba(0, 0, 0, 0.5);
+  --surface-color: rgba(0, 0, 0, 0.05)
+  --surface-color-hover: rgba(0, 0, 0, 0.02);
+  --highlight-color: rgba(0, 0, 0, 0.1);
+  --switch-bg-url: url(./assets/sun.svg);
+}
+
+body {
+  background: var(--bg-url) no-repeat top center/cover;
+
+}
+
+body * {
+  font-family: "Inter", sans-serif;
+  color: var(--text-color) /* var é a função que deve usar */
+}
+
+#container {
+  width: 360px;
+  margin: 56px auto 0px; /* margin-top; margin-right; margin-botton; margin-left */
+  padding: 0 24px; /* padding-top; padding-right; padding-botton; padding-left */
+}  
+
+#profile {
+  text-align: center;
+  padding: 24px; 
+}
+
+#profile img {
+  /* display: block;  Para centralizar uma img temos que colocar em BLOCK */
+  /* margin: auto; E passar o margin AUTO */
+  width: 112px;
+  
+}
+
+#profile p {
+  font-weight: 500;
+  line-height: 24px;
+  margin-top: 8px;
+}
+
+#switch {
+  position: relative;
+  width: 64px;
+  margin: 4px auto;
+ 
+}
+
+#switch button {
+  width: 32px;
+  height: 32px;
+  background: white var(--switch-bg-url) no-repeat  center;/* SVG é um tipo de arquivo, que parece ter tag de HTML mas nos final é o desenho da lua */
+  border: 0;
+  border-radius: 50%;
+  position: absolute; /* Irá fazer uma sobreposição de camadas*/
+  top: 50%;
+  z-index: 1; /* Muda o andar dele (em outras palavras puxa ele pra frente) */
+  transform: translateY(-50%);
+}
+
+.light #switch button {
+  right: 0;
+  left: initial; /* Volta om botão do início*/
+}
+
+#switch span {
+  display: block;
+  width: 64px;
+  height: 24px;
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px); /* Usa esse comando para que funcione em outros servidores*/
+  border-radius: 9999px;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column; /* Coloca um elemento embaixo do outro */
+  gap: 16px; /* Coloca um espaço entre os elementos */
+  padding: 24px 0;
+}
+
+ul li a {
+  display: flex; /* Faz com que o elemento A utilize todo o seu espaço */
+  align-items: center; /* Alinha o conteúdo no meio da caixa */
+  justify-content: center; /* Alinha o conteúdo no centro da página */
+  padding: 16px 24px;
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  border-radius: 8px;
+  backdrop-filter: blur(4px); /* Irá colocar um embaçado no elemento */
+  -webkit-backdrop-filter: blur(4px);
+  text-decoration: none; /* Pode tirar ou adicionar uma decoração no conteúdo */
+  font-weight: 500;
+  transition: background 0.2s; /* 1º qual a propriedade que você quer podendo ser (ALL - todas ou um elemento específico); 2º quanto tempo vai fazer a transição*/
+}
+
+ul li a:hover { /* Aplica as coisas quando passa o mouse por cima */
+  background: var(--surface-color-hover);
+  border: 1.5px solid var(--text-color);
+}
+
+#social-links {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+  font-size: 24px;
+}
+
+#social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transition: background 0.2s;
+  border-radius: 50%; /* Arredondamento da borda da caixa*/
+}
+
+#social-links a:hover {
+  background: var(--highlight-color);
+}
+
+footer {
+  padding: 24px 0;
+  text-align: center; /* Texto alinhado ao centro*/
+  font-size: 12px; /* Tamanho da fonte */
+}
