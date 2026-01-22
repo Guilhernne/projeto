@@ -42,20 +42,20 @@ body * {
 
 #profile {
   text-align: center;
-  padding: 24px; 
+  padding: 24px;
 }
 
 #profile img {
   /* display: block;  Para centralizar uma img temos que colocar em BLOCK */
   /* margin: auto; E passar o margin AUTO */
   width: 112px;
-  
+
 }
 
 #profile p {
   font-weight: 500;
   line-height: 24px;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 #switch {
